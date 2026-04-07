@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madenat Altybat — Middle Eastern Sweets & Snacks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary:       #2C1810;
+  --primary-light: #3D2418;
+  --secondary:     #6B3A2A;
+  --accent:        #D4A017;
+  --accent-light:  #E8BE45;
+  --cream:         #FDF6E3;
+  --cream-dark:    #F5EDD4;
+  --text-dark:     #1A0F08;
+  --text-mid:      #5C3D2E;
+  --text-light:    #9C7B6B;
+  --white:         #FFFFFF;
+  --shadow-warm:   0 8px 40px rgba(44,24,16,0.18);
+  --shadow-gold:   0 4px 20px rgba(212,160,23,0.25);
+  --border-gold:   1px solid rgba(212,160,23,0.3);
+  --radius-sm:     6px;
+  --radius-md:     14px;
+  --radius-lg:     28px;
+  --font-display:  'Playfair Display', serif;
+  --font-body:     'DM Sans', sans-serif;
+  --font-fine:     'Cormorant Garamond', serif;
+  --transition:    all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text-dark);font-family:var(--font-body);line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;font-family:var(--font-body)}
+ul{list-style:none}
+
+/* LOADER */
+.page-loader{position:fixed;inset:0;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.25rem;z-index:99999;transition:opacity .6s ease,visibility .6s ease}
+.page-loader.hidden{opacity:0;visibility:hidden}
+.loader-logo{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--accent);letter-spacing:.03em}
+.loader-sub{font-size:.72rem;letter-spacing:.22em;color:rgba(255,255,255,.35);text-transform:uppercase}
+.loader-bar{width:160px;height:2px;background:rgba(212,160,23,.2);border-radius:999px;overflow:hidden}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-light));animation:load 1.5s ease forwards}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* HEADER */
+header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(44,24,16,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:var(--border-gold);transition:var(--transition)}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:.85rem;cursor:pointer}
+.logo-mark{width:40px;height:40px;border-radius:50%;border:1px solid rgba(212,160,23,.4);overflow:hidden;flex-shrink:0}
+.logo-mark img{width:100%;height:100%;object-fit:cover}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-main{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--accent)}
+.logo-sub{font-size:.6rem;color:rgba(255,255,255,.4);letter-spacing:.2em;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:.25rem}
+.nav-link{padding:.5rem 1rem;color:rgba(255,255,255,.7);font-size:.88rem;border-radius:var(--radius-sm);transition:var(--transition);cursor:pointer;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:4px;left:1rem;right:1rem;height:1px;background:var(--accent);transform:scaleX(0);transition:var(--transition)}
+.nav-link:hover{color:var(--accent)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.nav-link.active{color:var(--accent)}
+.nav-cta{margin-left:1rem;padding:.5rem 1.25rem;background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--primary);font-weight:600;font-size:.85rem;border-radius:var(--radius-sm);transition:var(--transition);box-shadow:var(--shadow-gold)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,160,23,.4)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--accent);border-radius:2px;display:block;transition:var(--transition)}
+
+/* PAGES */
+.page-section{display:none;padding-top:70px}
+.page-section.active{display:block}
+
+/* SECTION HEADER */
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-tag{display:inline-block;background:rgba(212,160,23,.12);border:var(--border-gold);color:var(--accent);padding:.3rem 1rem;border-radius:999px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1rem}
+.section-title{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;color:var(--primary);line-height:1.2;margin-bottom:.75rem}
+.section-title.light{color:var(--white)}
+.section-line{width:50px;height:2px;background:linear-gradient(90deg,var(--accent),transparent);margin:0 auto}
+
+/* BUTTONS */
+.btn-primary{display:inline-block;padding:.85rem 2rem;background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--primary);font-weight:600;font-size:.95rem;border-radius:var(--radius-sm);transition:var(--transition);box-shadow:var(--shadow-gold);cursor:pointer;border:none;font-family:var(--font-body)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,160,23,.45)}
+.btn-outline{display:inline-block;padding:.85rem 2rem;background:transparent;color:rgba(255,255,255,.8);font-size:.95rem;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.2);transition:var(--transition);cursor:pointer;font-family:var(--font-body)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-dark{display:inline-block;padding:.85rem 2rem;background:var(--primary);color:var(--white);font-weight:600;font-size:.95rem;border-radius:var(--radius-sm);transition:var(--transition);box-shadow:var(--shadow-warm);cursor:pointer;border:none;font-family:var(--font-body)}
+.btn-dark:hover{transform:translateY(-2px);background:var(--primary-light)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;background:var(--primary)}
+.hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.22;filter:saturate(.6)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(44,24,16,.97) 42%,rgba(44,24,16,.55) 75%,rgba(44,24,16,.2) 100%)}
+.hero-geo{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D4A017'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(212,160,23,.12);border:var(--border-gold);color:var(--accent);padding:.35rem 1rem;border-radius:999px;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeInDown .8s ease both}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:700;color:var(--white);line-height:1.12;margin-bottom:1.5rem;animation:fadeInDown .9s ease .1s both}
+.hero-title .gold{color:var(--accent);font-style:italic}
+.hero-desc{font-family:var(--font-fine);font-size:1.15rem;color:rgba(255,255,255,.62);max-width:440px;line-height:1.85;margin-bottom:2.5rem;animation:fadeInDown 1s ease .2s both}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeInDown 1s ease .3s both}
+.hero-stats{display:flex;gap:3rem;margin-top:3.5rem;animation:fadeInDown 1s ease .4s both}
+.stat-num{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--accent);line-height:1}
+.stat-label{font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:.06em;margin-top:.25rem}
+.hero-visual{animation:fadeInUp 1s ease .35s both}
+.hero-collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:.75rem;width:440px}
+.collage-img{border-radius:var(--radius-md);overflow:hidden;position:relative;border:1px solid rgba(212,160,23,.18);box-shadow:var(--shadow-warm)}
+.collage-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.collage-img:hover img{transform:scale(1.05)}
+.collage-img.tall{grid-row:span 2;height:320px}
+.collage-img.short{height:148px}
+.collage-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(44,24,16,.85),transparent);color:rgba(255,255,255,.88);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.75rem .85rem .6rem}
+.hero-float{position:absolute;background:rgba(26,10,4,.92);backdrop-filter:blur(12px);border:var(--border-gold);border-radius:var(--radius-md);padding:.7rem 1.1rem;color:var(--white);font-size:.82rem;box-shadow:var(--shadow-warm);animation:float 3.5s ease-in-out infinite;white-space:nowrap}
+.hero-float .acc{color:var(--accent);font-weight:600}
+.hero-float.f1{bottom:-8px;left:-36px;animation-delay:0s}
+.hero-float.f2{top:24px;left:-44px;animation-delay:1.8s}
+
+/* FEATURES */
+.features{background:var(--primary);padding:4rem 2rem;position:relative}
+.features::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.features-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.feature-card{text-align:center;padding:2rem 1.25rem;border:var(--border-gold);border-radius:var(--radius-md);background:rgba(212,160,23,.04);transition:var(--transition)}
+.feature-card:hover{background:rgba(212,160,23,.09);transform:translateY(-4px);box-shadow:var(--shadow-gold)}
+.feature-icon{width:56px;height:56px;margin:0 auto 1.25rem;border-radius:50%;border:var(--border-gold);overflow:hidden}
+.feature-icon img{width:100%;height:100%;object-fit:cover}
+.feature-title{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--accent);margin-bottom:.5rem}
+.feature-desc{font-size:.84rem;color:rgba(255,255,255,.5);line-height:1.65}
+
+/* FEATURED PRODUCTS */
+.featured-products{padding:5.5rem 2rem;background:var(--cream)}
+.products-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.product-card{background:var(--white);border-radius:var(--radius-md);overflow:hidden;box-shadow:0 2px 20px rgba(44,24,16,.07);transition:var(--transition);border:1px solid rgba(44,24,16,.06);position:relative}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-warm)}
+.product-img{width:100%;height:200px;overflow:hidden;position:relative}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.product-card:hover .product-img img{transform:scale(1.06)}
+.product-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:var(--primary);font-size:.68rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;z-index:1;letter-spacing:.05em}
+.product-info{padding:1.25rem}
+.product-name{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--text-dark);margin-bottom:.3rem}
+.product-origin{font-family:var(--font-fine);font-style:italic;font-size:.78rem;color:var(--text-light);margin-bottom:.85rem}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--secondary)}
+.btn-add{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--primary);font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:var(--transition);border:none;cursor:pointer}
+.btn-add:hover{transform:rotate(90deg) scale(1.1);box-shadow:var(--shadow-gold)}
+
+/* ABOUT STRIP */
+.about-strip{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);padding:5.5rem 2rem;position:relative;overflow:hidden}
+.about-strip-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-strip-desc{font-family:var(--font-fine);font-size:1.12rem;color:rgba(255,255,255,.62);line-height:1.9;margin-bottom:2rem}
+.about-list{display:flex;flex-direction:column;gap:.85rem;margin-bottom:2rem}
+.about-list-item{display:flex;align-items:center;gap:.75rem;color:rgba(255,255,255,.72);font-size:.9rem}
+.about-list-item::before{content:'✦';color:var(--accent);font-size:.65rem;flex-shrink:0}
+.about-photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.about-photo{border-radius:var(--radius-md);overflow:hidden;border:1px solid rgba(212,160,23,.18);box-shadow:var(--shadow-warm);position:relative}
+.about-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.about-photo:hover img{transform:scale(1.05)}
+.about-photo.tall{grid-row:span 2;height:320px}
+.about-photo.short{height:148px}
+.about-photo-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(44,24,16,.8),transparent);color:rgba(255,255,255,.85);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.7rem .85rem .55rem}
+
+/* TESTIMONIALS */
+.testimonials{padding:5.5rem 2rem;background:var(--cream-dark)}
+.testimonials-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testimonial-card{background:var(--white);border-radius:var(--radius-md);padding:2rem;box-shadow:0 2px 20px rgba(44,24,16,.06);border:1px solid rgba(44,24,16,.06);transition:var(--transition);position:relative}
+.testimonial-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-warm)}
+.testimonial-card::before{content:'\201C';position:absolute;top:.75rem;right:1.25rem;font-size:5rem;color:var(--accent);opacity:.12;font-family:var(--font-display);line-height:1}
+.t-stars{color:var(--accent);font-size:.85rem;letter-spacing:.1em;margin-bottom:1rem}
+.t-text{font-family:var(--font-fine);font-size:1.05rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem}
+.t-author{display:flex;align-items:center;gap:.75rem}
+.t-avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid rgba(212,160,23,.3);flex-shrink:0}
+.t-avatar img{width:100%;height:100%;object-fit:cover}
+.t-name{font-weight:600;font-size:.88rem;color:var(--text-dark)}
+.t-city{font-size:.75rem;color:var(--text-light)}
+
+/* MENU PAGE */
+#menu-page{background:var(--cream)}
+.menu-hero{background:var(--primary);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}
+.menu-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;filter:saturate(.5)}
+.menu-hero>*{position:relative;z-index:1}
+.category-tabs{display:flex;gap:.65rem;flex-wrap:wrap;justify-content:center;background:var(--white);padding:1.5rem 2rem;border-radius:var(--radius-md);box-shadow:0 4px 30px rgba(44,24,16,.1);max-width:900px;margin:-2rem auto 0;position:relative;z-index:5}
+.cat-tab{padding:.55rem 1.25rem;border-radius:999px;border:1px solid rgba(44,24,16,.14);background:transparent;color:var(--text-mid);font-size:.85rem;transition:var(--transition);font-family:var(--font-body);cursor:pointer}
+.cat-tab.active,.cat-tab:hover{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--primary);font-weight:600;border-color:transparent;box-shadow:var(--shadow-gold)}
+.menu-grid-wrapper{max-width:1200px;margin:0 auto;padding:3rem 2rem}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.menu-item{background:var(--white);border-radius:var(--radius-md);overflow:hidden;box-shadow:0 2px 16px rgba(44,24,16,.07);transition:var(--transition);display:flex;border:1px solid rgba(44,24,16,.06)}
+.menu-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-warm)}
+.menu-item-img{width:110px;flex-shrink:0;overflow:hidden}
+.menu-item-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.menu-item:hover .menu-item-img img{transform:scale(1.07)}
+.menu-item-body{padding:1.25rem;flex:1}
+.menu-item-name{font-family:var(--font-display);font-size:.97rem;font-weight:600;color:var(--text-dark);margin-bottom:.35rem}
+.menu-badge{background:var(--accent);color:var(--primary);font-size:.62rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;margin-left:.4rem;letter-spacing:.04em;vertical-align:middle}
+.menu-item-desc{font-family:var(--font-fine);font-size:.85rem;color:var(--text-light);margin-bottom:.8rem;line-height:1.55}
+.menu-item-footer{display:flex;align-items:center;justify-content:space-between}
+.menu-price{font-family:var(--font-display);font-weight:700;color:var(--secondary)}
+.menu-add{padding:.38rem 1rem;background:var(--accent);color:var(--primary);font-size:.78rem;font-weight:600;border-radius:var(--radius-sm);transition:var(--transition);font-family:var(--font-body);border:none;cursor:pointer}
+.menu-add:hover{background:var(--accent-light);transform:scale(1.05)}
+
+/* ABOUT PAGE */
+#about-page{background:var(--cream)}
+.about-hero{position:relative;overflow:hidden;background:var(--primary);padding:5rem 2rem;text-align:center}
+.about-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.15;filter:saturate(.5)}
+.about-hero>*{position:relative;z-index:1}
+.about-content{max-width:1200px;margin:0 auto;padding:5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-story-title{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--primary);margin-bottom:1.5rem;line-height:1.3}
+.about-story-text{font-family:var(--font-fine);font-size:1.1rem;color:var(--text-mid);line-height:1.9;margin-bottom:1.5rem}
+.about-quote{border-left:3px solid var(--accent);padding-left:1.5rem;margin:2rem 0;font-family:var(--font-display);font-style:italic;font-size:1.15rem;color:var(--secondary);line-height:1.7}
+.about-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.mosaic-img{border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-warm);border:1px solid rgba(44,24,16,.08)}
+.mosaic-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mosaic-img:hover img{transform:scale(1.05)}
+.mosaic-img.tall{grid-row:span 2;height:340px}
+.mosaic-img.short{height:156px}
+.about-values{background:var(--primary);padding:5rem 2rem}
+.values-grid{max-width:1200px;margin:3.5rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.value-card{text-align:center;padding:2.5rem 2rem;border:var(--border-gold);border-radius:var(--radius-md);background:rgba(212,160,23,.04);transition:var(--transition)}
+.value-card:hover{background:rgba(212,160,23,.09);transform:translateY(-4px)}
+.value-num{font-family:var(--font-display);font-size:3rem;font-weight:700;color:rgba(212,160,23,.18);line-height:1;margin-bottom:1rem}
+.value-title{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--accent);margin-bottom:.75rem}
+.value-desc{font-family:var(--font-fine);font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.7}
+
+/* ORDER PAGE */
+#order-page{background:var(--cream)}
+.order-hero{position:relative;overflow:hidden;background:var(--primary);padding:4rem 2rem;text-align:center}
+.order-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.12;filter:saturate(.4)}
+.order-hero>*{position:relative;z-index:1}
+.order-content{max-width:1100px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:start}
+.order-form-wrapper{background:var(--white);border-radius:var(--radius-lg);padding:2.5rem;box-shadow:var(--shadow-warm);border:1px solid rgba(44,24,16,.07)}
+.form-title{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--primary);margin-bottom:.4rem}
+.form-sub{font-family:var(--font-fine);font-style:italic;font-size:.9rem;color:var(--text-light);margin-bottom:2rem}
+.form-group{margin-bottom:1.4rem}
+.form-label{display:block;font-size:.85rem;font-weight:500;color:var(--text-dark);margin-bottom:.5rem}
+.form-control{width:100%;padding:.82rem 1.1rem;border:1.5px solid rgba(44,24,16,.14);border-radius:var(--radius-sm);background:var(--cream);color:var(--text-dark);font-family:var(--font-body);font-size:.92rem;transition:var(--transition);outline:none}
+.form-control:focus{border-color:var(--accent);background:var(--white);box-shadow:0 0 0 3px rgba(212,160,23,.12)}
+.form-control.error{border-color:#e53e3e}
+.form-error{color:#e53e3e;font-size:.76rem;margin-top:.35rem;display:none}
+.form-error.show{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.order-type-btns{display:flex;gap:.75rem}
+.type-btn{flex:1;padding:.75rem;border-radius:var(--radius-sm);border:1.5px solid rgba(44,24,16,.14);background:transparent;color:var(--text-mid);font-size:.88rem;text-align:center;transition:var(--transition);font-family:var(--font-body);cursor:pointer}
+.type-btn.active{border-color:var(--accent);background:rgba(212,160,23,.08);color:var(--secondary);font-weight:600}
+.delivery-fields{display:none}
+.delivery-fields.show{display:block;animation:fadeInDown .4s ease}
+.submit-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--white);font-size:1rem;font-weight:600;border-radius:var(--radius-sm);transition:var(--transition);margin-top:.5rem;font-family:var(--font-body);position:relative;overflow:hidden;border:none;cursor:pointer}
+.submit-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);transition:.6s}
+.submit-btn:hover::before{left:100%}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-warm)}
+.info-card{background:var(--primary);border-radius:var(--radius-md);padding:2rem;margin-bottom:1.5rem;border:var(--border-gold)}
+.info-card-title{font-family:var(--font-display);color:var(--accent);font-size:1rem;font-weight:600;margin-bottom:1.25rem}
+.info-item{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:1rem;color:rgba(255,255,255,.62);font-size:.88rem;line-height:1.55}
+.info-item .ico{flex-shrink:0;margin-top:.1rem}
+.success-msg{display:none;background:linear-gradient(135deg,#1a4731,#0f3020);border:1px solid rgba(72,199,142,.3);border-radius:var(--radius-md);padding:2rem;text-align:center;color:#48c78e;margin-top:1rem}
+.success-msg.show{display:block;animation:fadeInDown .5s ease}
+.success-msg .sico{font-size:2rem;margin-bottom:.75rem}
+.success-msg h3{font-family:var(--font-display);font-size:1.2rem;margin-bottom:.5rem}
+.success-msg p{font-size:.88rem;opacity:.8}
+
+/* FOOTER */
+footer{background:#0d0402;padding:4rem 2rem 0;border-top:var(--border-gold)}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;padding-bottom:3rem}
+.footer-desc{color:rgba(255,255,255,.4);font-size:.85rem;line-height:1.7;margin-top:1rem;max-width:270px;font-family:var(--font-fine)}
+.footer-social{display:flex;gap:.75rem;margin-top:1.5rem}
+.social-btn{width:36px;height:36px;border-radius:50%;border:var(--border-gold);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);font-size:.78rem;transition:var(--transition);cursor:pointer;font-weight:600}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.footer-col-title{font-family:var(--font-display);color:var(--accent);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem}
+.footer-links{display:flex;flex-direction:column;gap:.75rem}
+.footer-link{color:rgba(255,255,255,.45);font-size:.85rem;transition:var(--transition);cursor:pointer}
+.footer-link:hover{color:var(--accent);padding-left:4px}
+.footer-contact-item{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:1rem;color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.5}
+.footer-contact-item .ico{color:var(--accent);flex-shrink:0}
+.footer-bottom{border-top:1px solid rgba(212,160,23,.1);padding:1.5rem 0;display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto}
+.footer-copy{color:rgba(255,255,255,.28);font-size:.78rem}
+.halal-badge{background:rgba(212,160,23,.12);border:var(--border-gold);color:var(--accent);padding:.2rem .65rem;border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.06em}
+
+/* SCROLL TOP */
+.scroll-top{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--primary);font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-gold);cursor:pointer;transition:var(--transition);opacity:0;pointer-events:none;z-index:999;border:none}
+.scroll-top.visible{opacity:1;pointer-events:auto}
+.scroll-top:hover{transform:translateY(-3px)}
+
+/* ANIMATIONS */
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.animate-in{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.animate-in.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .products-grid,.features-inner{grid-template-columns:repeat(2,1fr)}
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:2rem}
+  .hero-content{grid-template-columns:1fr;text-align:center}
+  .hero-visual{display:none}
+  .hero-stats{justify-content:center}
+  .hero-actions{justify-content:center}
+  .hero-desc{margin-left:auto;margin-right:auto}
+  .about-strip-inner,.about-content{grid-template-columns:1fr;gap:3rem}
+  .order-content{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .testimonials-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{display:none}
+  nav.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--primary);padding:1rem;border-top:var(--border-gold)}
+  .hamburger{display:flex}
+  .products-grid{grid-template-columns:1fr 1fr}
+  .menu-grid{grid-template-columns:1fr}
+  .features-inner{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .hero-stats{gap:2rem}
+}
+@media(max-width:480px){
+  .products-grid{grid-template-columns:1fr}
+  .features-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="page-loader" id="loader">
+  <div class="loader-logo">Madenat Altybat</div>
+  <div class="loader-sub">Middle Eastern Sweets &amp; Snacks</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-mark">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=80&q=80" alt="Madenat Altybat" loading="eager">
+      </div>
+      <div class="logo-text">
+        <span class="logo-main">Madenat Altybat</span>
+        <span class="logo-sub">Est. 2024 · Paterson, NJ</span>
+      </div>
+    </div>
+    <nav id="mainNav">
+      <span class="nav-link active" onclick="showPage('home')">Home</span>
+      <span class="nav-link" onclick="showPage('menu')">Our Products</span>
+      <span class="nav-link" onclick="showPage('about')">About Us</span>
+      <span class="nav-link" onclick="showPage('order')">Order Now</span>
+    </nav>
+    <button class="nav-cta" onclick="showPage('order')"> Order Now</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ====================================================== HOME PAGE ====================================================== -->
+<section id="home-page" class="page-section active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg">
+      <img class="hero-bg-img" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=1600&q=80" alt="" loading="eager">
+      <div class="hero-overlay"></div>
+      <div class="hero-geo"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">✦ 100% Halal Certified ✦</div>
+        <h1 class="hero-title">
+          Taste the <span class="gold">Authentic</span><br>Flavors of the East
+        </h1>
+        <p class="hero-desc">
+          Your destination for premium Middle Eastern sweets, freshly roasted nuts,
+          and hand-crafted Arabic coffee — imported directly from Palestine &amp; Jordan.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('menu')">Browse Products</button>
+          <button class="btn-outline" onclick="showPage('order')">Order for Delivery</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Authentic Products</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Halal Guaranteed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">48</div>
+            <div class="stat-label">States We Ship To</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div style="position:relative">
+          <div class="hero-collage">
+            <div class="collage-img tall">
+              <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80" alt="Sweets" loading="lazy">
+              <div class="collage-label">Premium Sweets</div>
+            </div>
+            <div class="collage-img short">
+              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80" alt="Coffee" loading="lazy">
+              <div class="collage-label">Arabic Coffee</div>
+            </div>
+            <div class="collage-img short">
+              <img src="https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=400&q=80" alt="Nuts" loading="lazy">
+              <div class="collage-label">Roasted Nuts</div>
+            </div>
+          </div>
+          <div class="hero-float f1"> Free shipping on orders over <span class="acc">$75</span></div>
+          <div class="hero-float f2"> <span class="acc">500+</span> happy customers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="features-inner">
+      <div class="feature-card animate-in">
+        <div class="feature-icon"><img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=120&q=80" alt="Imported" loading="lazy"></div>
+        <div class="feature-title">Directly Imported</div>
+        <div class="feature-desc">Sourced straight from Palestine &amp; Jordan — fresh, sealed, and authentic.</div>
+      </div>
+      <div class="feature-card animate-in">
+        <div class="feature-icon"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=120&q=80" alt="Halal" loading="lazy"></div>
+        <div class="feature-title">100% Halal</div>
+        <div class="feature-desc">Every product is certified Halal and carefully selected for quality.</div>
+      </div>
+      <div class="feature-card animate-in">
+        <div class="feature-icon"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=120&q=80" alt="Shipping" loading="lazy"></div>
+        <div class="feature-title">Nationwide Shipping</div>
+        <div class="feature-desc">We ship to all 48 contiguous US states — fast, fresh, and secure.</div>
+      </div>
+      <div class="feature-card animate-in">
+        <div class="feature-icon"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=120&q=80" alt="Gifts" loading="lazy"></div>
+        <div class="feature-title">Gift Boxes</div>
+        <div class="feature-desc">Beautifully curated gift sets that bring the warmth of tradition to loved ones.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="featured-products">
+    <div class="section-header animate-in">
+      <div class="section-tag">✦ Customer Favorites</div>
+      <h2 class="section-title">Products Our Customers Love</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="products-grid">
+      <div class="product-card animate-in">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=600&q=80" alt="Mixed Nuts" loading="lazy">
+          <span class="product-badge">Best Seller</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Premium Mixed Nuts</div>
+          <div class="product-origin">Hand-picked · Freshly roasted in-store</div>
+          <div class="product-footer">
+            <span class="product-price">$18.99</span>
+            <button class="btn-add" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card animate-in">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&q=80" alt="Arabic Coffee" loading="lazy">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Roasted Arabic Coffee</div>
+          <div class="product-origin">Roasted daily with cardamom &amp; saffron</div>
+          <div class="product-footer">
+            <span class="product-price">$22.00</span>
+            <button class="btn-add" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card animate-in">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600&q=80" alt="Chocolate" loading="lazy">
+          <span class="product-badge">New</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Luxury Eastern Chocolate</div>
+          <div class="product-origin">Imported from Jordan</div>
+          <div class="product-footer">
+            <span class="product-price">$15.00</span>
+            <button class="btn-add" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card animate-in">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600&q=80" alt="Zaatar" loading="lazy">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Palestinian Za'atar</div>
+          <div class="product-origin">Dried naturally · From Palestinian farms</div>
+          <div class="product-footer">
+            <span class="product-price">$12.00</span>
+            <button class="btn-add" onclick="addToCart(this)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn-dark" onclick="showPage('menu')">View All Products →</button>
+    </div>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip">
+    <div class="about-strip-inner">
+      <div>
+        <div class="section-tag">✦ Our Story</div>
+        <h2 class="section-title light" style="margin-top:.75rem">The Taste of Home,<br>Delivered to Your Door</h2>
+        <p class="about-strip-desc">
+          Founded in 2024 in the heart of Paterson, NJ, Madenat Altybat was built on one mission:
+          to bring our community the genuine flavors of the Levant — the kind you can't find anywhere else.
+          From freshly roasted nuts to hand-picked spices from Palestine and Jordan, every product we carry
+          tells a story of heritage, care, and tradition.
+        </p>
+        <div class="about-list">
+          <div class="about-list-item">Products imported directly from Palestine &amp; Jordan</div>
+          <div class="about-list-item">Arabic coffee roasted fresh every single day</div>
+          <div class="about-list-item">Nationwide shipping — fast and reliable</div>
+          <div class="about-list-item">Bilingual customer service — Arabic &amp; English</div>
+        </div>
+        <div style="margin-top:2rem">
+          <button class="btn-outline" onclick="showPage('about')">Learn More About Us</button>
+        </div>
+      </div>
+      <div class="about-photo-grid">
+        <div class="about-photo tall">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Coffee" loading="lazy">
+          <div class="about-photo-caption">Daily Roasting</div>
+        </div>
+        <div class="about-photo short">
+          <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&q=80" alt="Spices" loading="lazy">
+          <div class="about-photo-caption">Natural Spices</div>
+        </div>
+        <div class="about-photo short">
+          <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&q=80" alt="Gifts" loading="lazy">
+          <div class="about-photo-caption">Gift Sets</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="testimonials">
+    <div class="section-header animate-in">
+      <div class="section-tag">✦ Customer Reviews</div>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card animate-in">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"The best Arabic coffee I've had in the US. Roasted fresh and ships incredibly fast. I've been a loyal customer since my very first order."</p>
+        <div class="t-author">
+          <div class="t-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Ahmad" loading="lazy"></div>
+          <div><div class="t-name">Ahmad Al-Khatib</div><div class="t-city">New York, NY</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-in">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Ordered mixed nuts and Palestinian za'atar — arrived in two days with beautiful packaging. Quality exceeded my expectations by far!"</p>
+        <div class="t-author">
+          <div class="t-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="Mariam" loading="lazy"></div>
+          <div><div class="t-name">Mariam Al-Omari</div><div class="t-city">Chicago, IL</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-in">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Bought a gift box for my mom's birthday — the packaging was stunning and the products inside were simply exceptional. Thank you!"</p>
+        <div class="t-author">
+          <div class="t-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="Sami" loading="lazy"></div>
+          <div><div class="t-name">Sami Barakat</div><div class="t-city">Houston, TX</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ====================================================== MENU PAGE ====================================================== -->
+<section id="menu-page" class="page-section">
+  <div class="menu-hero">
+    <img class="menu-hero-bg" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=1400&q=80" alt="" loading="lazy">
+    <div class="section-tag">✦ Our Products</div>
+    <h2 class="section-title light" style="margin-top:.75rem">The Finest of the Levant,<br>All in One Place</h2>
+  </div>
+  <div style="max-width:900px;margin:0 auto;padding:0 2rem">
+    <div class="category-tabs" id="categoryTabs">
+      <button class="cat-tab active" data-cat="all">All Products</button>
+      <button class="cat-tab" data-cat="nuts">Nuts</button>
+      <button class="cat-tab" data-cat="sweets">Sweets</button>
+      <button class="cat-tab" data-cat="coffee">Coffee</button>
+      <button class="cat-tab" data-cat="spices">Spices</button>
+      <button class="cat-tab" data-cat="chocolate">Chocolate</button>
+      <button class="cat-tab" data-cat="gifts">Gift Sets</button>
+    </div>
+  </div>
+  <div class="menu-grid-wrapper">
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ====================================================== ABOUT PAGE ====================================================== -->
+<section id="about-page" class="page-section">
+  <div class="about-hero">
+    <img class="about-hero-bg" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1400&q=80" alt="" loading="lazy">
+    <div class="section-tag">✦ Our Story</div>
+    <h1 class="section-title light" style="margin-top:.75rem">About Madenat Altybat</h1>
+    <p style="font-family:var(--font-fine);font-style:italic;color:rgba(255,255,255,.5);max-width:460px;margin:1rem auto 0;font-size:1.1rem;line-height:1.8">
+      A love story between tradition, flavor, and community
+    </p>
+  </div>
+  <div class="about-content">
+    <div>
+      <h2 class="about-story-title">A Journey That Started with a Longing for Home</h2>
+      <p class="about-story-text">
+        In the heart of Paterson, New Jersey — where Arab cultures and communities beautifully converge —
+        Madenat Altybat was born from a simple dream: to bring our community the real taste of home.
+        That flavor you simply can't find in any ordinary store.
+      </p>
+      <blockquote class="about-quote">
+        "The authentic taste can never be replaced — so we bring it to you, straight from the source."
+      </blockquote>
+      <p class="about-story-text">
+        We carefully select every product from the finest farmers and suppliers in Palestine and Jordan.
+        Our Arabic coffee is roasted fresh in-store every single day, ensuring maximum freshness and flavor.
+        Since our founding in 2024, our mission has been to bridge the gap between our community and their roots.
+      </p>
+      <p class="about-story-text">
+        Visit us at <strong style="color:var(--secondary)">865 Main St, Paterson, NJ 07503</strong>,
+        or order online with fast nationwide shipping straight to your door.
+      </p>
+      <button class="btn-primary" onclick="showPage('order')" style="margin-top:1.25rem">Order Now →</button>
+    </div>
+    <div>
+      <div class="about-mosaic">
+        <div class="mosaic-img tall">
+          <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&q=80" alt="Store" loading="lazy">
+        </div>
+        <div class="mosaic-img short">
+          <img src="https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=400&q=80" alt="Nuts" loading="lazy">
+        </div>
+        <div class="mosaic-img short">
+          <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&q=80" alt="Sweets" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-values">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-header">
+        <div class="section-tag">✦ Our Values</div>
+        <h2 class="section-title light">What Makes Us Different</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-num">01</div>
+          <div class="value-title">Authenticity First</div>
+          <div class="value-desc">We refuse mass-produced substitutes. Everything we offer carries a genuine identity and real flavor from its place of origin.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-num">02</div>
+          <div class="value-title">Uncompromising Quality</div>
+          <div class="value-desc">Every product is chosen with an expert eye and a refined palate — because our customers deserve only the very best.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-num">03</div>
+          <div class="value-title">Community &amp; Family</div>
+          <div class="value-desc">We are more than a store — we are a thread woven into the fabric of the Arab community in America.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== ORDER PAGE ====================================================== -->
+<section id="order-page" class="page-section">
+  <div class="order-hero">
+    <img class="order-hero-bg" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1400&q=80" alt="" loading="lazy">
+    <div class="section-tag">✦ Order Now</div>
+    <h1 class="section-title light" style="margin-top:.75rem">Order from Home — Delivered to Your Door</h1>
+  </div>
+  <div class="order-content">
+    <div class="order-form-wrapper">
+      <div class="form-title"> Order Details</div>
+      <p class="form-sub">Fill in your details and we'll get back to you within 24 hours</p>
+
+      <div class="form-group">
+        <div class="form-label">Order Type</div>
+        <div class="order-type-btns">
+          <button class="type-btn active" data-type="delivery" onclick="selectType(this)"> Home Delivery</button>
+          <button class="type-btn" data-type="pickup" onclick="selectType(this)"> In-Store Pickup</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="fname">Full Name *</label>
+          <input type="text" class="form-control" id="fname" placeholder="John Smith">
+          <div class="form-error" id="fname-error">Name is required</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fphone">Phone Number *</label>
+          <input type="tel" class="form-control" id="fphone" placeholder="+1 (xxx) xxx-xxxx">
+          <div class="form-error" id="fphone-error">Phone number is required</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="femail">Email Address *</label>
+        <input type="email" class="form-control" id="femail" placeholder="you@example.com">
+        <div class="form-error" id="femail-error">Please enter a valid email</div>
+      </div>
+
+      <div class="delivery-fields show" id="deliveryFields">
+        <div class="form-group">
+          <label class="form-label" for="faddress">Delivery Address *</label>
+          <input type="text" class="form-control" id="faddress" placeholder="Street, City, State, ZIP">
+          <div class="form-error" id="faddress-error">Address is required for delivery</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="forder">What would you like to order? *</label>
+        <textarea class="form-control" id="forder" rows="4" placeholder="e.g. 2 lbs mixed nuts, 500g Arabic coffee, 1 gift box..."></textarea>
+        <div class="form-error" id="forder-error">Please describe your order</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="fnotes">Additional Notes</label>
+        <textarea class="form-control" id="fnotes" rows="2" placeholder="Any special instructions..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitOrder()"> Submit Order</button>
+
+      <div class="success-msg" id="successMsg">
+        <div class="sico">🎉</div>
+        <h3>Order Received Successfully!</h3>
+        <p>We'll contact you within 24 hours to confirm the details and pricing.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="info-card">
+        <div class="info-card-title">📍 Store Information</div>
+        <div class="info-item"><span class="ico">📌</span><span>865 Main St, Paterson, NJ 07503</span></div>
+        <div class="info-item"><span class="ico">📞</span><span>+1 (973) 123-4567</span></div>
+        <div class="info-item"><span class="ico">⏰</span><span>Mon–Sat: 9 AM – 9 PM<br>Sunday: 10 AM – 7 PM</span></div>
+        <div class="info-item"><span class="ico">📧</span><span>info@madenataltybat.com</span></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">🚚 Shipping Policy</div>
+        <div class="info-item"><span class="ico">✅</span><span>Free shipping on orders over $75</span></div>
+        <div class="info-item"><span class="ico">📦</span><span>Delivery within 2–5 business days</span></div>
+        <div class="info-item"><span class="ico">🇺🇸</span><span>We ship to all 48 contiguous US states</span></div>
+      </div>
+      <div style="border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-warm)">
+        <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=600&q=80" alt="Our store" style="width:100%;height:180px;object-fit:cover;display:block" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="cursor:default;margin-bottom:1rem">
+        <div class="logo-mark"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=80&q=80" alt="" loading="lazy"></div>
+        <div class="logo-text">
+          <span class="logo-main">Madenat Altybat</span>
+          <span class="logo-sub">Est. 2024 · Paterson, NJ</span>
+        </div>
+      </div>
+      <p class="footer-desc">Your destination for authentic Middle Eastern sweets, nuts, and Arabic coffee in the heart of Paterson, NJ. We bring the best of the Levant to your door.</p>
+      <div class="footer-social">
+        <div class="social-btn">f</div>
+        <div class="social-btn">ig</div>
+        <div class="social-btn">yt</div>
+        <div class="social-btn">tw</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <div class="footer-links">
+        <span class="footer-link" onclick="showPage('home')">Home</span>
+        <span class="footer-link" onclick="showPage('menu')">Our Products</span>
+        <span class="footer-link" onclick="showPage('about')">About Us</span>
+        <span class="footer-link" onclick="showPage('order')">Order Now</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Categories</div>
+      <div class="footer-links">
+        <span class="footer-link">Roasted Nuts</span>
+        <span class="footer-link">Eastern Sweets</span>
+        <span class="footer-link">Coffee &amp; Tea</span>
+        <span class="footer-link">Spices &amp; Herbs</span>
+        <span class="footer-link">Gift Sets</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact Us</div>
+      <div class="footer-contact-item"><span class="ico">📌</span><span>865 Main St, Paterson<br>NJ 07503, USA</span></div>
+      <div class="footer-contact-item"><span class="ico">📞</span><span>+1 (973) 123-4567</span></div>
+      <div class="footer-contact-item"><span class="ico">⏰</span><span>Daily: 9 AM — 9 PM</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 Madenat Altybat. All rights reserved.</span>
+    <span class="halal-badge">HALAL CERTIFIED ✓</span>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+/* LOADER */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1600));
+
+/* NAVIGATION */
+function showPage(page){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById(page+'-page').classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>{
+    if(l.getAttribute('onclick')&&l.getAttribute('onclick').includes(page))l.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='menu')renderMenu('all');
+  setTimeout(initAnimations,100);
+  document.getElementById('mainNav').classList.remove('open');
+}
+
+/* HAMBURGER */
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mainNav').classList.toggle('open'));
+
+/* PRODUCTS DATA */
+const products=[
+  {cat:'nuts',img:'https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=400&q=80',name:'Premium Mixed Nuts',desc:'A blend of cashews, almonds, pistachios & walnuts — freshly roasted',price:'$18.99',badge:'Best Seller'},
+  {cat:'nuts',img:'https://images.unsplash.com/photo-1563208723-c0e8f9f08aaa?w=400&q=80',name:'Salted Cashews',desc:'Whole cashews, roasted and lightly salted — always fresh',price:'$16.00'},
+  {cat:'nuts',img:'https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=80',name:'Roasted Peanuts',desc:'Slow-roasted in-store daily with olive oil and spices',price:'$8.99'},
+  {cat:'nuts',img:'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400&q=80',name:'Natural Almonds',desc:'Unsalted almonds — great for snacking or cooking',price:'$14.00'},
+  {cat:'sweets',img:'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&q=80',name:'Eastern Candy Mix',desc:'A curated selection of imported Middle Eastern sweets',price:'$14.00',badge:'New'},
+  {cat:'sweets',img:'https://images.unsplash.com/photo-1593085260707-5377ba37f868?w=400&q=80',name:'Medjool Dates',desc:'Premium Medjool dates — plump, sweet, and freshly imported',price:'$22.00'},
+  {cat:'coffee',img:'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&q=80',name:'Arabic Coffee — Plain',desc:'Roasted in-store daily with cardamom and saffron',price:'$22.00',badge:'Best Seller'},
+  {cat:'coffee',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80',name:'Turkish Ground Coffee',desc:'Finely ground, ready to brew the classic way',price:'$18.00'},
+  {cat:'spices',img:'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&q=80',name:"Palestinian Za'atar",desc:'Sun-dried wild thyme from Palestinian hillsides',price:'$12.00',badge:'Authentic'},
+  {cat:'spices',img:'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=400&q=80',name:'Aleppo Red Pepper',desc:'Warm, mildly spicy with a rich, earthy aroma',price:'$9.00'},
+  {cat:'chocolate',img:'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&q=80',name:'Toffee Chocolate Bar',desc:'Belgian chocolate with smooth toffee filling',price:'$15.00'},
+  {cat:'chocolate',img:'https://images.unsplash.com/photo-1606312619070-d48b9c7ed394?w=400&q=80',name:'Dark Nut Chocolate',desc:'Rich dark chocolate loaded with roasted mixed nuts',price:'$13.00',badge:'New'},
+  {cat:'gifts',img:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&q=80',name:'Luxury Gift Box',desc:'A curated selection of our finest products in premium packaging',price:'$49.99',badge:'Perfect Gift'},
+  {cat:'gifts',img:'https://images.unsplash.com/photo-1596591868231-05e3d9f04e02?w=400&q=80',name:'Coffee & Dates Box',desc:'The ideal Eid gift — Arabic coffee paired with Medjool dates',price:'$39.00'},
+];
+
+function renderMenu(cat){
+  const filtered=cat==='all'?products:products.filter(p=>p.cat===cat);
+  document.getElementById('menuGrid').innerHTML=filtered.map(p=>`
+    <div class="menu-item animate-in visible">
+      <div class="menu-item-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">${p.name}${p.badge?`<span class="menu-badge">${p.badge}</span>`:''}</div>
+        <div class="menu-item-desc">${p.desc}</div>
+        <div class="menu-item-footer">
+          <span class="menu-price">${p.price}</span>
+          <button class="menu-add" onclick="addToCart(this)">+ Add</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* CATEGORY TABS */
+document.getElementById('categoryTabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.cat-tab');
+  if(!tab)return;
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  renderMenu(tab.dataset.cat);
+});
+
+/* ADD TO CART */
+function addToCart(btn){
+  const orig=btn.innerHTML;
+  btn.innerHTML='✓';btn.style.background='#48c78e';btn.style.transform='scale(1.2)';
+  setTimeout(()=>{btn.innerHTML=orig;btn.style.background='';btn.style.transform='';},1200);
+}
+
+/* ORDER TYPE */
+function selectType(btn){
+  document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('deliveryFields').classList.toggle('show',btn.dataset.type==='delivery');
+}
+
+/* FORM VALIDATION */
+function submitOrder(){
+  let valid=true;
+  const fields=[
+    {id:'fname',errorId:'fname-error',check:v=>v.trim().length>=2},
+    {id:'fphone',errorId:'fphone-error',check:v=>v.trim().length>=7},
+    {id:'femail',errorId:'femail-error',check:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
+    {id:'forder',errorId:'forder-error',check:v=>v.trim().length>=5},
+  ];
+  if(document.querySelector('.type-btn.active').dataset.type==='delivery')
+    fields.push({id:'faddress',errorId:'faddress-error',check:v=>v.trim().length>=5});
+  fields.forEach(f=>{
+    const el=document.getElementById(f.id),er=document.getElementById(f.errorId);
+    if(!el||!er)return;
+    const ok=f.check(el.value);
+    el.classList.toggle('error',!ok);er.classList.toggle('show',!ok);
+    if(!ok)valid=false;
+  });
+  if(valid){
+    document.getElementById('successMsg').classList.add('show');
+    document.querySelector('.submit-btn').style.display='none';
+    document.querySelector('.order-form-wrapper').scrollIntoView({behavior:'smooth',block:'end'});
+  }
+}
+
+/* LIVE VALIDATION */
+document.querySelectorAll('.form-control').forEach(el=>{
+  el.addEventListener('input',()=>{
+    el.classList.remove('error');
+    const er=document.getElementById(el.id+'-error');
+    if(er)er.classList.remove('show');
+  });
+});
+
+/* SCROLL ANIMATIONS */
+function initAnimations(){
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target);}
+    });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.animate-in:not(.visible)').forEach(el=>obs.observe(el));
+}
+
+/* SCROLL TOP */
+window.addEventListener('scroll',()=>{
+  document.getElementById('scrollTop').classList.toggle('visible',window.scrollY>400);
+  document.getElementById('mainHeader').style.boxShadow=window.scrollY>20?'0 4px 30px rgba(0,0,0,0.3)':'';
+});
+
+/* INIT */
+document.addEventListener('DOMContentLoaded',()=>{renderMenu('all');initAnimations();});
+</script>
+</body>
+</html>
